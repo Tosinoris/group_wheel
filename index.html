@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e2a2c">
-<title>Group wheel</title>
+<meta name="theme-color" content="#0b2e1f">
+<title>Group wheel — Festive edition</title>
 <style>
   :root{
-    --bg:#0e2a2c;
-    --bg-2:#153b3e;
-    --line:#2a5a5d;
+    --bg:#0b2e1f;
+    --bg-2:#123d29;
+    --line:#2e6b4a;
     --ink:#f3f7f4;
-    --muted:#9bbcbc;
+    --muted:#b7d3c0;
     --pop:#ffd23f;
     --pop-ink:#1b1b12;
-    --danger:#ff7a6b;
+    --danger:#e5484d;
     --radius:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{background-image:radial-gradient(circle,rgba(255,255,255,.85) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.4px),radial-gradient(circle,rgba(255,210,63,.5) 1px,transparent 1.4px);background-size:90px 90px,140px 140px,200px 200px;background-position:0 0,40px 60px,90px 20px}
   body{
     font-family: ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
     min-height:100vh;
@@ -106,18 +107,28 @@
   @media (prefers-reduced-motion: reduce){ .pop-in{animation:none} }
   :focus-visible{outline:3px solid var(--pop);outline-offset:2px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .festive{background:linear-gradient(135deg,rgba(181,23,43,.45),rgba(255,210,63,.16));border:1.5px solid var(--pop);border-radius:var(--radius);padding:16px}
+  .festive h2{margin:0 0 8px;font-size:20px;font-weight:850}
+  .festive p{margin:0;color:var(--ink);font-size:16px;line-height:1.45}
+  .festive p + p{margin-top:8px;color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>Spin the wheel</h1>
+    <h1>🎄 Spin the wheel</h1>
     <p class="sub">Add everyone in the group, then spin. Each winner comes off the wheel.</p>
   </header>
 
+  <section class="festive" aria-label="Festive challenge">
+    <h2>✨ Festive season challenge ✨</h2>
+    <p>Whoever the wheel picks shares <strong>one thing they are grateful for this season</strong>, and posts a <strong>festive throwback photo</strong> in the group. 🎁📸</p>
+    <p>Spin, share, spread the Christmas cheer. Then spin again for the next person.</p>
+  </section>
+
   <div>
     <label class="field" for="reason">What is this spin for? (shows on the winner screen)</label>
-    <input id="reason" type="text" maxlength="60" placeholder="e.g. Who pays for dinner" autocomplete="off">
+    <input id="reason" type="text" maxlength="60" placeholder="e.g. Who pays for dinner" value="🎄 Grateful this season + festive throwback photo" autocomplete="off">
   </div>
 
   <section class="stage" aria-label="Spinning wheel">
